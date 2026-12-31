@@ -18,6 +18,8 @@ func testScan() {
 	}
 }
 func main() {
+	deferFunc1(10)
+	demoStruct()
 	// testScan()
 	//fmt.Println(fruits())
 	//fmt.Println("二分查找\n")
@@ -113,4 +115,20 @@ func jisuanPrice(price float64, nums int64) float64 {
 		t = price * float64(nums)
 	}
 	return t
+}
+func deferFunc1(i int) (t int) {
+	fmt.Println("t=", t)
+	return 2
+}
+func demoStruct() {
+	type Sets map[string]struct{}
+	set := make(Sets)
+	for _, item := range []string{"a", "a", "b", "c"} {
+		set[item] = struct{}{}
+	}
+	fmt.Println(len(set))
+	if _, ok := set["a"]; ok {
+		fmt.Println("a exsites")
+	}
+
 }
